@@ -8,10 +8,14 @@ let pos = { x: 0, y: 0 };
 let lastPos = { x: 0, y: 0 };
 let isDragging = false;
 let lastDistance = null;
+let minScale = 0.5;
+let maxScale = 4;
+let hasInteracted = false;
 
 function updateTransform() {
   mapWrapper.style.transform = `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px)) scale(${scale})`;
   updateHotspotPositions();
+  container.dispatchEvent(new Event('maptransform'));
 }
 
 // 热点位置同步（相对图片中心 + 缩放坐标换算）
@@ -42,6 +46,7 @@ function updateHotspotPositions() {
 //  缩放以鼠标为中心
 container.addEventListener('wheel', function(e) {
   e.preventDefault();
+  hasInteracted = true;
 
   const rect = container.getBoundingClientRect();
   const mouseX = e.clientX - rect.left;
@@ -55,7 +60,7 @@ container.addEventListener('wheel', function(e) {
 
   const oldScale = scale;
   const delta = e.deltaY > 0 ? -0.1 : 0.1;
-  scale = Math.min(Math.max(0.5, scale + delta), 4);
+  scale = Math.min(Math.max(minScale, scale + delta), maxScale);
   const scaleChange = scale / oldScale;
 
   pos.x -= offsetX * (scaleChange - 1);
@@ -68,6 +73,7 @@ container.addEventListener('wheel', function(e) {
 container.addEventListener('mousedown', e => {
   if (e.target.closest('.popup')) return;
   isDragging = true;
+  hasInteracted = true;
   lastPos = { x: e.clientX, y: e.clientY };
 });
 window.addEventListener('mousemove', e => {
@@ -85,6 +91,7 @@ window.addEventListener('mouseup', () => {
 
 container.addEventListener('touchstart', function(e) {
   if (e.target.closest('.popup')) return;
+  hasInteracted = true;
 
   if (e.touches.length === 1) {
     lastPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -106,7 +113,7 @@ container.addEventListener('touchmove', e => {
     const newDist = getTouchDistance(e);
     const delta = newDist - lastDistance;
     const oldScale = scale;
-    scale = Math.min(Math.max(0.5, scale + delta * 0.005), 4);
+    scale = Math.min(Math.max(minScale, scale + delta * 0.005), maxScale);
     const scaleChange = scale / oldScale;
 
     const mid = getTouchMidpoint(e);
@@ -156,4 +163,23 @@ hotspots.forEach(h => {
 });
 
 
-updateTransform();
+function initializeMap() {
+  const img = document.getElementById('mapImage');
+  if (!img.naturalWidth) return;
+  if (container.dataset.fit === 'contain' && !hasInteracted) {
+    const fit = Math.min(container.clientWidth / img.naturalWidth, container.clientHeight / img.naturalHeight) * 0.94;
+    minScale = fit * 0.5;
+    maxScale = Math.max(4, fit * 8);
+    scale = fit;
+    pos = { x: 0, y: 0 };
+  }
+  updateTransform();
+}
+const mapImage = document.getElementById('mapImage');
+mapImage.addEventListener('load', initializeMap);
+window.addEventListener('resize', initializeMap);
+container.addEventListener('mapreset', () => {
+  hasInteracted = false;
+  initializeMap();
+});
+initializeMap();

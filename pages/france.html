@@ -1,45 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Prarion - France LushfoilSim地图</title>
   <link rel="stylesheet" type="text/css" href="../static/maincss.css">
  <link rel="icon" href="../assets/favicon.webp">
-</head>
+<link rel="stylesheet" href="../static/map-guide.css"></head>
 
-<body>
+<body class="guide-page" data-page="france">
 
 <div id="navbar-container"></div>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            fetch("./navbar.html")
-                .then(response => response.text())
-                .then(data => {
-                  document.getElementById("navbar-container").innerHTML = data;
-                  
-                  const currentPageId = "france"; // 当前页面的 id，例如 "home"
-                    const activeLink = document.getElementById(currentPageId);
-
-                    if (activeLink) {
-                        activeLink.classList.add("active");
-                    }
-                  })
-                .catch(error => console.error("导航栏加载失败:", error));
-        });
-    </script>
-
-<div class="map-container" id="mapContainer">
+    <main><div class="map-container" id="mapContainer" data-fit="contain">
 <div class="map-wrapper" id="mapWrapper">
   <img src="../assets/map/france.webp" id="mapImage" alt="map">
 </div>
 
-<div calss="overlay-layer" id="overlayLayer">
-
-<div class="hotspot" data-left="75.02" data-top="85.96" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p1.jpg" alt="树">
+<div class="overlay-layer" id="overlayLayer"><div class="hotspot" data-left="75.02" data-top="85.96" data-type="photo" data-weather="夕阳" data-marker-id="point-1">
+  <button class="marker" type="button" aria-label="照片：树" aria-expanded="false" aria-controls="popup-point-1"></button>
+  <div class="popup" id="popup-point-1">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p1.jpg" alt="树">
     <div class="popup-content">
       <p class="popup-paragraph">出生点</p>
       <div class="popup-paragraph">
@@ -49,10 +29,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="34.3" data-top="66.89" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p2.jpg" alt="高压塔">
+<div class="hotspot" data-left="34.3" data-top="66.89" data-type="photo" data-weather="白天" data-marker-id="point-2">
+  <button class="marker" type="button" aria-label="照片：高压塔" aria-expanded="false" aria-controls="popup-point-2"></button>
+  <div class="popup" id="popup-point-2">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p2.jpg" alt="高压塔">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -62,10 +42,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="56.2" data-top="7.51" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p3.jpg" alt="长椅">
+<div class="hotspot" data-left="56.2" data-top="7.51" data-type="photo" data-weather="白天" data-marker-id="point-3">
+  <button class="marker" type="button" aria-label="照片：长椅" aria-expanded="false" aria-controls="popup-point-3"></button>
+  <div class="popup" id="popup-point-3">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p3.jpg" alt="长椅">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -75,10 +55,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="32.77" data-top="27.78" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p4.jpg" alt="小道">
+<div class="hotspot" data-left="32.77" data-top="27.78" data-type="photo" data-weather="白天" data-marker-id="point-4">
+  <button class="marker" type="button" aria-label="照片：小道" aria-expanded="false" aria-controls="popup-point-4"></button>
+  <div class="popup" id="popup-point-4">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p4.jpg" alt="小道">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -88,10 +68,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="6.12" data-top="47.64" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p5.jpg" alt="蓝色旗子">
+<div class="hotspot" data-left="6.12" data-top="47.64" data-type="photo" data-weather="白天" data-marker-id="point-5">
+  <button class="marker" type="button" aria-label="照片：蓝色旗子" aria-expanded="false" aria-controls="popup-point-5"></button>
+  <div class="popup" id="popup-point-5">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p5.jpg" alt="蓝色旗子">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -101,10 +81,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="41.8" data-top="39.02" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p6.jpg" alt="井">
+<div class="hotspot" data-left="41.8" data-top="39.02" data-type="photo" data-weather="白天" data-marker-id="point-6">
+  <button class="marker" type="button" aria-label="照片：井" aria-expanded="false" aria-controls="popup-point-6"></button>
+  <div class="popup" id="popup-point-6">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p6.jpg" alt="井">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -114,10 +94,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="7.65" data-top="65.24" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p7.jpg" alt="树">
+<div class="hotspot" data-left="7.65" data-top="65.24" data-type="photo" data-weather="雾天" data-marker-id="point-7">
+  <button class="marker" type="button" aria-label="照片：树" aria-expanded="false" aria-controls="popup-point-7"></button>
+  <div class="popup" id="popup-point-7">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p7.jpg" alt="树">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -127,10 +107,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="67.62" data-top="12.62" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p8.jpg" alt="铁轨">
+<div class="hotspot" data-left="67.62" data-top="12.62" data-type="photo" data-weather="雾天" data-marker-id="point-8">
+  <button class="marker" type="button" aria-label="照片：铁轨" aria-expanded="false" aria-controls="popup-point-8"></button>
+  <div class="popup" id="popup-point-8">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p8.jpg" alt="铁轨">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -140,10 +120,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="86.15" data-top="86.22" data-type="photo">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/p9.jpg" alt="房子">
+<div class="hotspot" data-left="86.15" data-top="86.22" data-type="photo" data-weather="雾天" data-marker-id="point-9">
+  <button class="marker" type="button" aria-label="照片：房子" aria-expanded="false" aria-controls="popup-point-9"></button>
+  <div class="popup" id="popup-point-9">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/p9.jpg" alt="房子">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -153,10 +133,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="79.35" data-top="75.96" data-type="photoboard">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/pb1.jpg" alt="白天">
+<div class="hotspot" data-left="79.35" data-top="75.96" data-type="photoboard" data-weather="夕阳 / 白天" data-marker-id="point-10">
+  <button class="marker" type="button" aria-label="照片板：白天" aria-expanded="false" aria-controls="popup-point-10"></button>
+  <div class="popup" id="popup-point-10">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/pb1.jpg" alt="白天">
     <div class="popup-content">
       <p class="popup-paragraph">夕阳解锁白天;白天得到钥匙解锁雾天</p>
       <div class="popup-paragraph">
@@ -166,10 +146,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="4.58" data-top="57.11" data-type="photoboard">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/pb2.jpg" alt="雾天">
+<div class="hotspot" data-left="4.58" data-top="57.11" data-type="photoboard" data-weather="雾天" data-marker-id="point-11">
+  <button class="marker" type="button" aria-label="照片板：雾天" aria-expanded="false" aria-controls="popup-point-11"></button>
+  <div class="popup" id="popup-point-11">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/pb2.jpg" alt="雾天">
     <div class="popup-content">
       <p class="popup-paragraph">奖励为图腾</p>
       <div class="popup-paragraph">
@@ -179,10 +159,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="66.38" data-top="63.38" data-type="collect">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/c1.jpg" alt="自行车">
+<div class="hotspot" data-left="66.38" data-top="63.38" data-type="collect" data-weather="" data-marker-id="point-12">
+  <button class="marker" type="button" aria-label="收集物：自行车" aria-expanded="false" aria-controls="popup-point-12"></button>
+  <div class="popup" id="popup-point-12">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/c1.jpg" alt="自行车">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -192,10 +172,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="72.82" data-top="23.33" data-type="collect">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/c2.jpg" alt="风筝">
+<div class="hotspot" data-left="72.82" data-top="23.33" data-type="collect" data-weather="" data-marker-id="point-13">
+  <button class="marker" type="button" aria-label="收集物：风筝" aria-expanded="false" aria-controls="popup-point-13"></button>
+  <div class="popup" id="popup-point-13">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/c2.jpg" alt="风筝">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -205,10 +185,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="36.05" data-top="72.71" data-type="collect">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/c4.jpg" alt="无人机">
+<div class="hotspot" data-left="36.05" data-top="72.71" data-type="collect" data-weather="" data-marker-id="point-14">
+  <button class="marker" type="button" aria-label="收集物：无人机" aria-expanded="false" aria-controls="popup-point-14"></button>
+  <div class="popup" id="popup-point-14">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/c4.jpg" alt="无人机">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -218,10 +198,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="36.05" data-top="38.49" data-type="collect">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/c5.jpg" alt="手电筒">
+<div class="hotspot" data-left="36.05" data-top="38.49" data-type="collect" data-weather="夕阳" data-marker-id="point-15">
+  <button class="marker" type="button" aria-label="收集物：手电筒" aria-expanded="false" aria-controls="popup-point-15"></button>
+  <div class="popup" id="popup-point-15">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/c5.jpg" alt="手电筒">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -231,10 +211,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="86.0" data-top="76.44" data-type="collect">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/c6.jpg" alt="手电筒">
+<div class="hotspot" data-left="86.0" data-top="76.44" data-type="collect" data-weather="夕阳" data-marker-id="point-16">
+  <button class="marker" type="button" aria-label="收集物：手电筒" aria-expanded="false" aria-controls="popup-point-16"></button>
+  <div class="popup" id="popup-point-16">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/c6.jpg" alt="手电筒">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -244,10 +224,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="32.77" data-top="37.87" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i1.jpg" alt="1">
+<div class="hotspot" data-left="32.77" data-top="37.87" data-type="item" data-weather="" data-marker-id="point-17">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-17"></button>
+  <div class="popup" id="popup-point-17">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i1.jpg" alt="1">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -257,10 +237,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="6.9" data-top="59.29" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i2.jpg" alt="2">
+<div class="hotspot" data-left="6.9" data-top="59.29" data-type="item" data-weather="" data-marker-id="point-18">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-18"></button>
+  <div class="popup" id="popup-point-18">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i2.jpg" alt="2">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -270,10 +250,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="27.15" data-top="67.64" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i3.jpg" alt="3">
+<div class="hotspot" data-left="27.15" data-top="67.64" data-type="item" data-weather="" data-marker-id="point-19">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-19"></button>
+  <div class="popup" id="popup-point-19">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i3.jpg" alt="3">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -283,10 +263,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="45.35" data-top="24.22" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i4.jpg" alt="4">
+<div class="hotspot" data-left="45.35" data-top="24.22" data-type="item" data-weather="" data-marker-id="point-20">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-20"></button>
+  <div class="popup" id="popup-point-20">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i4.jpg" alt="4">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -296,10 +276,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="56.67" data-top="24.67" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i5.jpg" alt="5">
+<div class="hotspot" data-left="56.67" data-top="24.67" data-type="item" data-weather="" data-marker-id="point-21">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-21"></button>
+  <div class="popup" id="popup-point-21">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i5.jpg" alt="5">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -309,10 +289,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="57.7" data-top="27.11" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i6.jpg" alt="6">
+<div class="hotspot" data-left="57.7" data-top="27.11" data-type="item" data-weather="" data-marker-id="point-22">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-22"></button>
+  <div class="popup" id="popup-point-22">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i6.jpg" alt="6">
     <div class="popup-content">
       <p class="popup-paragraph"></p>
       <div class="popup-paragraph">
@@ -322,10 +302,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="5.33" data-top="56.8" data-type="item">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/i7.jpg" alt="7">
+<div class="hotspot" data-left="5.33" data-top="56.8" data-type="item" data-weather="雾天" data-marker-id="point-23">
+  <button class="marker" type="button" aria-label="图腾：图腾" aria-expanded="false" aria-controls="popup-point-23"></button>
+  <div class="popup" id="popup-point-23">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/i7.jpg" alt="7">
     <div class="popup-content">
       <p class="popup-paragraph">雾天照片板奖励</p>
       <div class="popup-paragraph">
@@ -335,10 +315,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="13.65" data-top="35.78" data-type="blackhole">
-  <div class="marker"></div>
-  <div class="popup">
-    <img src="../assets/photo/france/b.jpg" alt="">
+<div class="hotspot" data-left="13.65" data-top="35.78" data-type="blackhole" data-weather="" data-marker-id="point-24">
+  <button class="marker" type="button" aria-label="黑洞：黑洞" aria-expanded="false" aria-controls="popup-point-24"></button>
+  <div class="popup" id="popup-point-24">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><img src="../assets/photo/france/b.jpg" alt="">
     <div class="popup-content">
       <p class="popup-paragraph">照片完成后打开</p>
       <div class="popup-paragraph">
@@ -348,10 +328,10 @@
     </div>
   </div>
 </div>
-<div class="hotspot" data-left="24.75" data-top="20.22" data-type="portal">
-  <div class="marker"></div>
-  <div class="popup">
-    <div class="popup-content">
+<div class="hotspot" data-left="24.75" data-top="20.22" data-type="portal" data-weather="" data-marker-id="point-25">
+  <button class="marker" type="button" aria-label="传送门：传送门" aria-expanded="false" aria-controls="popup-point-25"></button>
+  <div class="popup" id="popup-point-25">
+    <button class="popup-close" type="button" aria-label="关闭">×</button><div class="popup-content">
       <p class="popup-paragraph">白天照片板的钥匙解锁的地方</p>
       <div class="popup-paragraph">
         <p>46.71N 54.82E</p>
@@ -361,25 +341,12 @@
   </div>
 </div>
 
-</div>
-</div>
+</div><div class="map-filters" role="group" aria-label="显示或隐藏地图标记"><div class="weather-filters" role="group" aria-label="地图天气"><span class="weather-label" title="无天气限制的点位在各类天气下都会显示">天气</span><button type="button" data-weather="all" aria-pressed="true">全部天气</button><button type="button" data-weather="夕阳" aria-pressed="false">夕阳</button><button type="button" data-weather="白天" aria-pressed="false">白天</button><button type="button" data-weather="雾天" aria-pressed="false">雾天</button></div><button type="button" data-filter="photo" aria-pressed="true"><img src="../assets/ico/photo.png" alt="">照片<span>9</span></button><button type="button" data-filter="item" aria-pressed="true"><img src="../assets/ico/item.png" alt="">图腾<span>7</span></button><button type="button" data-filter="collect" aria-pressed="true"><img src="../assets/ico/collect.png" alt="">收集物<span>5</span></button><button type="button" data-filter="photoboard" aria-pressed="true"><img src="../assets/ico/photoboard.png" alt="">照片板<span>2</span></button><button type="button" data-filter="blackhole" aria-pressed="true"><img src="../assets/ico/blackhole.png" alt="">黑洞<span>1</span></button><button type="button" data-filter="portal" aria-pressed="true"><img src="../assets/ico/portal.png" alt="">传送门<span>1</span></button><span class="route-key"><i></i>道路 <b></b>入口</span></div></div>
 
-<div id="footer-container"></div>
-  <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            fetch("./footer.html")
-                .then(response => response.text())
-                .then(data => {
-                    document.getElementById("footer-container").innerHTML = data;
-                })
-                .catch(error => console.error("底栏加载失败:", error));
-        });
-    </script>
+</main><div id="footer-container"></div>
+  <script src="../static/dragimg.js"></script>
 
-<script src="../static/dragimg.js"></script>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VLD9YXKQP8"></script>
+<script src="../static/map-guide.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-VLD9YXKQP8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
